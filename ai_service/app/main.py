@@ -65,6 +65,20 @@ INTERNAL_SERVICE_KEY = os.getenv("INTERNAL_SERVICE_KEY", "devshare_internal_rag_
 
 app = FastAPI(title="DevShare Project-Aware AI & Code Intelligence Service", version="2.6.0")
 
+@app.on_event("startup")
+async def _log_provider():
+    api_key = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
+    if api_key:
+        model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+        base  = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
+        print(f"[LLM] ✅ Provider: OpenRouter API  |  Model: {model}  |  Base: {base}")
+        print(f"[LLM] 🔑 API key present ({len(api_key)} chars) — Ollama will NOT be used")
+    else:
+        model = os.getenv("OLLAMA_MODEL", "qwen2.5-coder:1.5b")
+        url   = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
+        print(f"[LLM] ⚠️  Provider: Local Ollama  |  Model: {model}  |  URL: {url}")
+        print(f"[LLM] 💡 Set OPENROUTER_API_KEY in ai_service/.env to use the API instead")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -166,11 +180,12 @@ async def _query_openrouter(
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": prompt},
         ],
-        "temperature": 0.05,
+        "temperature": 0.2,
         "top_p": 0.9,
-        "max_tokens": max(256, min(1600, num_predict)),
+        "max_tokens": max(512, min(4096, num_predict)),
     }
-    if format_json or response_schema:
+    # Only use JSON response format when the prompt explicitly asks for JSON output
+    if response_schema:
         payload["response_format"] = {"type": "json_object"}
 
     timeout = httpx.Timeout(connect=10.0, read=75.0, write=15.0, pool=10.0)
@@ -206,14 +221,22 @@ async def query_ollama(
     model_name: Optional[str] = None,
     format_json: bool = False,
     response_schema: Optional[Dict[str, Any]] = None,
-    num_predict: int = 350,
+    num_predict: int = 1200,
 ) -> Tuple[Optional[str], Optional[str]]:
     """
-    Prefer the configured API-key provider when available; otherwise fall back to local Ollama.
+    Route to OpenRouter API when key is configured; otherwise fall back to local Ollama.
+    OPENROUTER_API_KEY takes priority — Ollama is never used when the key is present.
     """
-    provider = (os.getenv("LLM_PROVIDER") or ("openrouter" if os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY") else "ollama")).lower()
-    if provider in {"openrouter", "openai"} and (os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")):
-        return await _query_openrouter(prompt, system_prompt, model_name=model_name, format_json=format_json, response_schema=response_schema, num_predict=num_predict)
+    api_key = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY")
+    if api_key:
+        # Always use the API when a key is configured — never fall back to Ollama
+        return await _query_openrouter(
+            prompt, system_prompt,
+            model_name=model_name,
+            format_json=format_json,
+            response_schema=response_schema,
+            num_predict=num_predict,
+        )
 
     configured_url = os.getenv("OLLAMA_BASE_URL") or os.getenv("OLLAMA_HOST") or "http://127.0.0.1:11434"
     target_model = model_name or os.getenv("OLLAMA_MODEL") or "qwen2.5-coder:1.5b"
@@ -1068,12 +1091,14 @@ async def chat_endpoint(req: ChatRequest):
     else:
         # Phase 4 & Requirement 7: Strict Grounding System Prompt with Explicit Sections
         system_prompt = (
-            "=== SYSTEM INSTRUCTIONS ===\n"
-            "You are DevShare's project-aware code analysis engine.\n\n"
-            "You are analyzing an existing software repository.\n\n"
-            "ONLY PROJECT_EVIDENCE may establish repository facts.\n"
-            "UNSAVED_BUFFER may be discussed only as unsaved code and cannot establish repository facts.\n"
-            "CONVERSATION_CONTEXT is NOT repository evidence.\n\n"
+            "You are DevShare AI — a senior software engineer embedded in a collaborative IDE.\n\n"
+            "Your answers must be clear, thorough, and well-structured using Markdown.\n"
+            "Use headings, bullet points, numbered lists, and code blocks liberally.\n"
+            "Explain your reasoning step by step. Never truncate a useful explanation.\n\n"
+            "When referencing project code:\n"
+            "- Cite the exact file name and line numbers from the supplied evidence\n"
+            "- Never invent file names, function names, routes, or behavior not in the evidence\n"
+            "- If the evidence is insufficient, say so clearly rather than guessing\n\n"
             "GROUNDING RULES:\n"
             "1. Use ONLY the supplied PROJECT EVIDENCE when making claims about project files, functions, classes, modules, APIs, routes, databases, variables, dependencies, or behavior.\n"
             "2. NEVER invent files, classes, functions, imports, modules, APIs, database models, variables, routes, or functionality.\n"
@@ -1081,15 +1106,9 @@ async def chat_endpoint(req: ChatRequest):
             "4. If something is not present in the supplied evidence, explicitly state that it is not established by the evidence.\n"
             "5. Every project-specific claim must be traceable to supplied evidence.\n"
             "6. Do not use previous conversation content as evidence for the current repository.\n"
-            "7. If the supplied evidence is insufficient to answer the question, return INSUFFICIENT_EVIDENCE rather than guessing.\n"
-            "8. Never fabricate citations.\n"
-            "9. Never fabricate file paths or line numbers.\n"
-            "10. Never reference a fileId that does not appear in the supplied evidence.\n"
-            "11. ONLY PROJECT_EVIDENCE may establish repository facts.\n"
-            "12. UNSAVED_BUFFER may be discussed only as unsaved code.\n"
-            "13. CONVERSATION_CONTEXT is NOT repository evidence.\n"
-            "14. Only discuss classes, services, or modules (e.g. AuthService, UserRepository, Redis) if they appear in the supplied PROJECT EVIDENCE — do not invent them if they are absent.\n"
-            "15. Respond ONLY with valid JSON."
+            "7. If the supplied evidence is insufficient to answer the question, say so clearly and helpfully.\n"
+            "8. Never fabricate citations, file paths, or line numbers.\n\n"
+            "Format your response in Markdown with clear sections."
         )
 
         # Explicit Section 1: PROJECT EVIDENCE
@@ -1421,7 +1440,7 @@ async def chat_endpoint(req: ChatRequest):
         model_name=target_model,
         format_json=(condition == "RAG"),
         response_schema=response_schema if condition == "RAG" else None,
-        num_predict=600,
+        num_predict=1200,
     )
     llm_latency_ms = round((time.time() - t_llm_start) * 1000)
     is_fallback = False
@@ -1487,7 +1506,7 @@ async def chat_endpoint(req: ChatRequest):
                     "You output only valid JSON matching the supplied schema.",
                     model_name=target_model,
                     response_schema=response_schema,
-                    num_predict=700,
+                    num_predict=900,
                 )
                 if repaired_output and not repair_error:
                     repaired = validator.validate_llm_response(repaired_output, intent, req.message)
@@ -1507,6 +1526,45 @@ async def chat_endpoint(req: ChatRequest):
             final_response_text = validated["response"]
             diagnostics = validated["diagnostics"]
             warning_text = validated.get("warning")
+
+            # ── Render a rich Markdown response from structured claims ──────
+            if status == "ANSWER" and claims:
+                summary_text = ""
+                try:
+                    raw_parsed = json.loads(llm_response) if isinstance(llm_response, str) else {}
+                    summary_text = raw_parsed.get("summary", "") or validated.get("response", "")
+                except Exception:
+                    summary_text = validated.get("response", "")
+
+                md_parts = []
+                if summary_text and not summary_text.startswith("{"):
+                    md_parts.append(summary_text)
+
+                if claims:
+                    md_parts.append("\n### Key findings\n")
+                    for i, claim in enumerate(claims, 1):
+                        claim_text = claim.get("text", "")
+                        ev_list = claim.get("evidence", [])
+                        cite = ""
+                        if ev_list:
+                            fp = ev_list[0].get("filePath", "")
+                            sl = ev_list[0].get("startLine", "")
+                            el = ev_list[0].get("endLine", "")
+                            if fp:
+                                cite = f" *(source: `{fp}` lines {sl}–{el})*"
+                        md_parts.append(f"{i}. {claim_text}{cite}")
+
+                if md_parts:
+                    final_response_text = "\n".join(md_parts)
+
+            elif status == "INSUFFICIENT_EVIDENCE":
+                final_response_text = (
+                    "I couldn't find enough information in the indexed project files to answer this question confidently.\n\n"
+                    "**What you can try:**\n"
+                    "- Make sure the project files are indexed (click the index button in the AI panel)\n"
+                    "- Ask a more specific question that mentions a file name or function\n"
+                    "- Switch the assistant to **Generic** mode for general coding questions"
+                )
 
             # Extract codeChange from the raw LLM JSON if present
             if is_code_change_request and llm_response:
@@ -1535,21 +1593,34 @@ async def chat_endpoint(req: ChatRequest):
             if status == "MODEL_OUTPUT_INVALID":
                 if sources:
                     status = "ANSWER"
-                    evidence_files = ", ".join(dict.fromkeys(s.get("fileName", "file") for s in sources[:6]))
+                    evidence_files = ", ".join(dict.fromkeys(
+                        f"`{s.get('filePath', s.get('fileName', 'file'))}`"
+                        for s in sources[:6]
+                    ))
                     final_response_text = (
-                        f"The project evidence relevant to this question was found in {evidence_files}. "
-                        "The language model response could not be converted into validated structured claims, "
-                        "so no additional interpretation is being asserted. Review the retrieved evidence below "
-                        "for the exact source code and line ranges that establish the answer."
+                        f"### Project context found\n\n"
+                        f"I found relevant code in {evidence_files}, but had trouble generating a structured answer.\n\n"
+                        f"Here's a summary of what the retrieved files contain:\n\n"
+                        + "\n".join(
+                            f"- **`{s.get('filePath', '')}`** (lines {s.get('startLine')}–{s.get('endLine')}): "
+                            f"`{s.get('symbol', 'code block')}`"
+                            for s in sources[:5]
+                        )
+                        + "\n\n> 💡 Try rephrasing your question or switch to **Generic** mode for a direct answer."
                     )
                     claims = []
                     warning_text = None
                     diagnostics["summaryOnlyFallback"] = True
                 else:
                     status = "INSUFFICIENT_EVIDENCE"
-                    final_response_text = "The supplied project evidence was retrieved, but the generated answer could not be validated against it. Please retry the query."
+                    final_response_text = (
+                        "I couldn't find enough information in the indexed project files to answer this question.\n\n"
+                        "**Try:**\n"
+                        "- Re-indexing the project files in the AI panel\n"
+                        "- Switching to **Generic** mode for general coding questions"
+                    )
                     claims = []
-                    warning_text = "The model response was not usable; no unsupported claims were returned."
+                    warning_text = None
                 diagnostics["fallbackSynthesis"] = False
         elif is_code_intelligence_intent:
             parsed = parse_code_intelligence_response(llm_response, retrieved_chunks, raw_signals, lang)
