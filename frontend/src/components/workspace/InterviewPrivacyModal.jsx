@@ -5,7 +5,7 @@ export const InterviewPrivacyModal = ({ isOpen, onAcknowledge }) => {
   return (
     <Modal isOpen={isOpen} onClose={onAcknowledge} title="Interview Observability Notice">
       <div className="space-y-4">
-        <div className="flex items-start gap-3" style={{ padding: 12, borderRadius: "var(--radius-sm)", background: "rgba(6,182,212,0.08)", border: "1px solid rgba(6,182,212,0.2)" }}>
+        <div className="flex items-start gap-3" style={{ padding: 12, borderRadius: "var(--radius-sm)", background: "rgba(79,125,249,0.08)", border: "1px solid rgba(79,125,249,0.2)" }}>
           <Shield size={20} color="var(--c-cyan)" style={{ flexShrink: 0, marginTop: 2 }} />
           <div style={{ fontSize: 12, lineHeight: 1.6, color: "var(--c-text-2)" }}>
             <strong style={{ color: "var(--c-text)", display: "block", marginBottom: 4 }}>

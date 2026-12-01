@@ -45,8 +45,8 @@ export const ProjectKnowledgeCard = ({ project }) => {
     <div
       style={{
         borderRadius: 8,
-        background: "#080914",
-        border: "1px solid rgba(6,182,212,0.25)",
+        background: "#0d1019",
+        border: "1px solid rgba(79,125,249,0.25)",
         padding: "10px 12px",
         boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
       }}
@@ -102,10 +102,10 @@ export const ProjectKnowledgeCard = ({ project }) => {
               fontSize: 10,
               fontWeight: 600,
               color: "var(--c-amber)",
-              background: "rgba(245,158,11,0.12)",
+              background: "rgba(245,165,36,0.12)",
               padding: "1px 6px",
               borderRadius: 4,
-              border: "1px solid rgba(245,158,11,0.25)",
+              border: "1px solid rgba(245,165,36,0.25)",
             }}
           >
             <span

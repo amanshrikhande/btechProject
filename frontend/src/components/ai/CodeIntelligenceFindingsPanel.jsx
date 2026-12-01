@@ -89,12 +89,12 @@ export const CodeIntelligenceFindingsPanel = ({
 
         const severityColor =
           f.severity === "CRITICAL"
-            ? "#f43f5e"
+            ? "#e5484d"
             : f.severity === "HIGH"
             ? "#f97316"
             : f.severity === "MEDIUM"
             ? "#eab308"
-            : "#06b6d4";
+            : "#4f7df9";
 
         return (
           <div
@@ -103,7 +103,7 @@ export const CodeIntelligenceFindingsPanel = ({
               borderRadius: 8,
               background: "#0f1226",
               border: isVerified
-                ? "1px solid rgba(244, 63, 94, 0.4)"
+                ? "1px solid rgba(229, 72, 77, 0.4)"
                 : "1px solid rgba(234, 179, 8, 0.35)",
               overflow: "hidden",
               boxShadow: "0 4px 18px rgba(0, 0, 0, 0.4)",
@@ -114,7 +114,7 @@ export const CodeIntelligenceFindingsPanel = ({
               style={{
                 padding: "10px 14px",
                 background: isVerified
-                  ? "linear-gradient(90deg, rgba(244, 63, 94, 0.18), rgba(15, 18, 38, 0.8))"
+                  ? "linear-gradient(90deg, rgba(229, 72, 77, 0.18), rgba(15, 18, 38, 0.8))"
                   : "linear-gradient(90deg, rgba(234, 179, 8, 0.14), rgba(15, 18, 38, 0.8))",
                 borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                 display: "flex",
@@ -134,9 +134,9 @@ export const CodeIntelligenceFindingsPanel = ({
                     padding: "2px 8px",
                     borderRadius: 4,
                     letterSpacing: "0.5px",
-                    background: isVerified ? "rgba(244, 63, 94, 0.25)" : "rgba(234, 179, 8, 0.2)",
-                    color: isVerified ? "#f43f5e" : "#facc15",
-                    border: isVerified ? "1px solid rgba(244, 63, 94, 0.4)" : "1px solid rgba(234, 179, 8, 0.35)",
+                    background: isVerified ? "rgba(229, 72, 77, 0.25)" : "rgba(234, 179, 8, 0.2)",
+                    color: isVerified ? "#e5484d" : "#facc15",
+                    border: isVerified ? "1px solid rgba(229, 72, 77, 0.4)" : "1px solid rgba(234, 179, 8, 0.35)",
                   }}
                 >
                   {isVerified ? "Verified Issue" : "Potential Issue"}

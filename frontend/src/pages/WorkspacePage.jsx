@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useWorkspace } from "../context/WorkspaceContext.jsx";
 import { useSocket } from "../context/SocketContext.jsx";
@@ -12,6 +12,9 @@ import { CollaboratorsList } from "../components/workspace/CollaboratorsList.jsx
 import { VersionHistoryModal } from "../components/workspace/VersionHistoryModal.jsx";
 import { LeaderControlPanel } from "../components/workspace/LeaderControlPanel.jsx";
 import { WebRTCCommunicationPanel } from "../components/workspace/WebRTCCommunicationPanel.jsx";
+import { TopCallControls } from "../components/workspace/TopCallControls.jsx";
+import { SelfVideoOverlay } from "../components/workspace/SelfVideoOverlay.jsx";
+import { useWebRTCContext } from "../context/WebRTCContext.jsx";
 import { InterviewActivityPanel } from "../components/workspace/InterviewActivityPanel.jsx";
 import { InterviewBanner } from "../components/workspace/InterviewBanner.jsx";
 import { InterviewPrivacyModal } from "../components/workspace/InterviewPrivacyModal.jsx";
@@ -26,7 +29,7 @@ import {
   ChevronLeft,
   Share2,
   Crown,
-  Video,
+  Users,
   Activity,
   BarChart2,
   Sparkles,
@@ -47,7 +50,19 @@ export const WorkspacePage = () => {
     setIsAnalyticsOpen,
   } = useWorkspace();
   const { joinRoom, leaveRoom, isLeader, interviewState } = useSocket();
+  const { remoteStreams: callPeers, leaveCall } = useWebRTCContext();
   const { showPrivacyNotice, acknowledgePrivacy } = useInterviewMonitoring();
+
+  // Always hold the latest leaveCall so we can hang up on unmount
+  // (the WebRTC context lives above this page, so the camera would
+  // otherwise keep running after leaving the workspace).
+  const leaveCallRef = useRef(leaveCall);
+  leaveCallRef.current = leaveCall;
+  useEffect(() => {
+    return () => {
+      leaveCallRef.current?.();
+    };
+  }, []);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -102,7 +117,7 @@ export const WorkspacePage = () => {
             padding: 28,
             maxWidth: 400,
             background: "var(--c-surface)",
-            border: "1px solid rgba(244,63,94,0.2)",
+            border: "1px solid rgba(229,72,77,0.2)",
             borderRadius: 16,
             textAlign: "center",
           }}
@@ -139,9 +154,9 @@ export const WorkspacePage = () => {
               onClick={() => togglePanel("leader")}
               className="btn btn-sm"
               style={{
-                background: activeSidePanel === "leader" ? "rgba(245,158,11,0.2)" : "rgba(245,158,11,0.1)",
+                background: activeSidePanel === "leader" ? "rgba(245,165,36,0.2)" : "rgba(245,165,36,0.1)",
                 color: "var(--c-amber)",
-                border: "1px solid rgba(245,158,11,0.3)",
+                border: "1px solid rgba(245,165,36,0.3)",
                 display: "flex",
                 alignItems: "center",
                 gap: 5,
@@ -153,22 +168,41 @@ export const WorkspacePage = () => {
             </button>
           )}
 
-          {/* WebRTC Communication Button */}
+          {/* Direct Call Controls — always visible, no menu */}
+          <TopCallControls />
+
+          {/* Participants panel toggle (remote cameras live here) */}
           <button
             onClick={() => togglePanel("communication")}
             className="btn btn-sm"
             style={{
-              background: activeSidePanel === "communication" ? "rgba(6,182,212,0.2)" : "rgba(6,182,212,0.1)",
+              background: activeSidePanel === "communication" ? "rgba(79,125,249,0.2)" : "rgba(79,125,249,0.08)",
               color: "var(--c-cyan)",
-              border: "1px solid rgba(6,182,212,0.3)",
+              border: "1px solid rgba(79,125,249,0.3)",
               display: "flex",
               alignItems: "center",
               gap: 5,
+              position: "relative",
             }}
-            title="Audio / Video Communication"
+            title="Participants — remote video feeds"
           >
-            <Video size={13} />
-            <span>Call</span>
+            <Users size={13} />
+            <span>Participants</span>
+            {callPeers.length > 0 && (
+              <span
+                style={{
+                  fontSize: 9,
+                  fontWeight: 700,
+                  padding: "1px 6px",
+                  borderRadius: 99,
+                  background: "rgba(16,185,129,0.18)",
+                  color: "var(--c-emerald)",
+                  border: "1px solid rgba(16,185,129,0.35)",
+                }}
+              >
+                {callPeers.length}
+              </span>
+            )}
           </button>
 
           {/* Interview Activity (Visible when interview is active or to leader) */}
@@ -179,10 +213,10 @@ export const WorkspacePage = () => {
               style={{
                 background:
                   activeSidePanel === "interviewActivity"
-                    ? "rgba(244,63,94,0.2)"
-                    : "rgba(244,63,94,0.1)",
+                    ? "rgba(229,72,77,0.2)"
+                    : "rgba(229,72,77,0.1)",
                 color: "var(--c-rose)",
-                border: "1px solid rgba(244,63,94,0.3)",
+                border: "1px solid rgba(229,72,77,0.3)",
                 display: "flex",
                 alignItems: "center",
                 gap: 5,
@@ -199,9 +233,9 @@ export const WorkspacePage = () => {
             onClick={() => setIsAnalyticsOpen(true)}
             className="btn btn-sm"
             style={{
-              background: "rgba(168,85,247,0.1)",
+              background: "rgba(139,92,246,0.1)",
               color: "var(--c-purple)",
-              border: "1px solid rgba(168,85,247,0.3)",
+              border: "1px solid rgba(139,92,246,0.3)",
               display: "flex",
               alignItems: "center",
               gap: 5,
@@ -217,13 +251,13 @@ export const WorkspacePage = () => {
             onClick={() => setIsAIOpen(!isAIOpen)}
             className="btn btn-sm"
             style={{
-              background: isAIOpen ? "rgba(6,182,212,0.2)" : "rgba(6,182,212,0.08)",
+              background: isAIOpen ? "rgba(79,125,249,0.2)" : "rgba(79,125,249,0.08)",
               color: "var(--c-cyan)",
-              border: isAIOpen ? "1px solid var(--c-cyan)" : "1px solid rgba(6,182,212,0.3)",
+              border: isAIOpen ? "1px solid var(--c-cyan)" : "1px solid rgba(79,125,249,0.3)",
               display: "flex",
               alignItems: "center",
               gap: 5,
-              boxShadow: isAIOpen ? "0 0 12px rgba(6,182,212,0.3)" : "none",
+              boxShadow: isAIOpen ? "0 0 12px rgba(79,125,249,0.3)" : "none",
               transition: "all 0.15s ease",
             }}
             title="Toggle Project-Aware AI Assistant (Multi-File RAG)"
@@ -235,7 +269,7 @@ export const WorkspacePage = () => {
                 fontSize: 9,
                 padding: "1px 5px",
                 borderRadius: 4,
-                background: "rgba(6,182,212,0.2)",
+                background: "rgba(79,125,249,0.2)",
                 color: "var(--c-cyan)",
                 fontWeight: 700,
                 letterSpacing: 0.5,
@@ -279,7 +313,7 @@ export const WorkspacePage = () => {
             display: "flex",
             flexDirection: "column",
             height: "100%",
-            background: "#0d0f1b",
+            background: "#10131c",
             borderRight: "1px solid var(--c-border)",
             flexShrink: 0,
           }}
@@ -293,8 +327,10 @@ export const WorkspacePage = () => {
         {/* Center: Editor + Terminal */}
         <div className="editor-center">
           <EditorHeader onShareRoom={() => setIsShareOpen(true)} />
-          <div className="editor-body">
+          <div className="editor-body" style={{ position: "relative" }}>
             <MonacoEditorWrapper />
+            {/* Self camera pinned over the editor (remote feeds stay in Participants panel) */}
+            <SelfVideoOverlay />
           </div>
           <TerminalPanel />
         </div>

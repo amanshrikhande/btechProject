@@ -1,43 +1,30 @@
 import { useEffect, useRef } from "react";
-import { useWebRTC } from "../../hooks/useWebRTC.js";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useWebRTCContext } from "../../context/WebRTCContext.jsx";
 import {
   Mic,
   MicOff,
   Video as VideoIcon,
   VideoOff,
-  PhoneOff,
-  PhoneCall,
   X,
   AlertTriangle,
-  Radio,
-  User,
+  Users,
+  PhoneCall,
+  MonitorPlay,
 } from "lucide-react";
 
+/**
+ * Communication side panel — shows REMOTE participants only.
+ * - Local (self) camera is pinned on the main screen (SelfVideoOverlay)
+ * - Call controls (join / mic / camera / leave) live in the topbar (TopCallControls)
+ */
 export const WebRTCCommunicationPanel = ({ onClose }) => {
-  const { user } = useAuth();
   const {
     inCall,
     isConnecting,
-    localStream,
     remoteStreams,
-    isMicEnabled,
-    isVideoEnabled,
     mediaError,
     joinCall,
-    leaveCall,
-    toggleMic,
-    toggleVideo,
-  } = useWebRTC();
-
-  const localVideoRef = useRef(null);
-
-  // Attach local stream to video element when available
-  useEffect(() => {
-    if (localVideoRef.current && localStream) {
-      localVideoRef.current.srcObject = localStream;
-    }
-  }, [localStream, inCall]);
+  } = useWebRTCContext();
 
   return (
     <div className="side-panel" style={{ width: 340 }}>
@@ -49,20 +36,24 @@ export const WebRTCCommunicationPanel = ({ onClose }) => {
               width: 24,
               height: 24,
               borderRadius: 6,
-              background: "linear-gradient(135deg, #06b6d4, #3b82f6)",
+              background: "linear-gradient(135deg, #4f7df9, #3b82f6)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               color: "#fff",
-              boxShadow: "0 2px 8px rgba(6,182,212,0.3)",
+              boxShadow: "0 2px 8px rgba(79,125,249,0.3)",
             }}
           >
             <VideoIcon size={14} />
           </div>
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--c-text)" }}>Communication</div>
-            <div style={{ fontSize: 9, color: "var(--c-text-3)", fontFamily: "monospace" }}>
-              WebRTC Audio & Video Mesh
+            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--c-text)" }}>
+              Participants
+            </div>
+            <div style={{ fontSize: 9, color: "var(--c-text-3)", fontFamily: "'JetBrains Mono', monospace" }}>
+              {inCall
+                ? `${remoteStreams.length} connected via WebRTC mesh`
+                : "WebRTC Audio & Video"}
             </div>
           </div>
         </div>
@@ -72,19 +63,19 @@ export const WebRTCCommunicationPanel = ({ onClose }) => {
       </div>
 
       <div className="side-panel-body space-y-3">
-        {/* Error notification banner if permission denied */}
+        {/* Media permission error */}
         {mediaError && (
           <div
             style={{
               padding: 10,
               borderRadius: "var(--radius-sm)",
-              background: "rgba(244,63,94,0.1)",
-              border: "1px solid rgba(244,63,94,0.3)",
+              background: "rgba(229,72,77,0.1)",
+              border: "1px solid rgba(229,72,77,0.3)",
               display: "flex",
               alignItems: "flex-start",
               gap: 8,
               fontSize: 11,
-              color: "#fda4af",
+              color: "#f2a6a9",
               lineHeight: 1.5,
             }}
           >
@@ -98,7 +89,7 @@ export const WebRTCCommunicationPanel = ({ onClose }) => {
           </div>
         )}
 
-        {/* Join Call Prompt if not in call */}
+        {/* Not in a call */}
         {!inCall ? (
           <div
             style={{
@@ -122,13 +113,14 @@ export const WebRTCCommunicationPanel = ({ onClose }) => {
                 margin: "0 auto 12px",
               }}
             >
-              <Radio size={22} />
+              <PhoneCall size={22} />
             </div>
             <div style={{ fontSize: 13, fontWeight: 700, color: "var(--c-text)", marginBottom: 4 }}>
               Voice & Video Room
             </div>
             <p style={{ fontSize: 11, color: "var(--c-text-2)", marginBottom: 16, lineHeight: 1.5 }}>
-              Connect with room participants in real time. Media is transmitted peer-to-peer via WebRTC.
+              Start a call from the <strong>Start Call</strong> button in the top bar. Your camera
+              appears on the main screen; other participants show up here.
             </p>
             <button
               onClick={joinCall}
@@ -136,203 +128,55 @@ export const WebRTCCommunicationPanel = ({ onClose }) => {
               className="btn btn-primary w-full"
               style={{ justifyContent: "center" }}
             >
-              {isConnecting ? (
-                <>Connecting...</>
-              ) : (
-                <>
-                  <PhoneCall size={14} /> Join Communication
-                </>
-              )}
+              {isConnecting ? "Connecting..." : <><PhoneCall size={14} /> Join Call</>}
             </button>
           </div>
         ) : (
-          /* Active Call Interface */
           <>
-            {/* Control Bar: Mic, Camera, Leave Call */}
+            {/* Self-view note */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                gap: 12,
-                padding: "10px 14px",
-                borderRadius: "var(--radius)",
-                background: "var(--c-surface-2)",
-                border: "1px solid var(--c-border)",
+                gap: 8,
+                padding: "8px 10px",
+                borderRadius: "var(--radius-sm)",
+                background: "rgba(79,125,249,0.06)",
+                border: "1px dashed rgba(79,125,249,0.25)",
+                fontSize: 10.5,
+                color: "var(--c-text-2)",
+                lineHeight: 1.5,
               }}
             >
-              {/* Mic Toggle */}
-              <button
-                onClick={toggleMic}
-                title={isMicEnabled ? "Mute Microphone" : "Unmute Microphone"}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  background: isMicEnabled ? "rgba(255,255,255,0.08)" : "rgba(244,63,94,0.15)",
-                  color: isMicEnabled ? "var(--c-text)" : "var(--c-rose)",
-                  border: isMicEnabled ? "1px solid var(--c-border)" : "1px solid rgba(244,63,94,0.3)",
-                  transition: "all 0.15s",
-                }}
-              >
-                {isMicEnabled ? <Mic size={16} /> : <MicOff size={16} />}
-              </button>
-
-              {/* Camera Toggle */}
-              <button
-                onClick={toggleVideo}
-                title={isVideoEnabled ? "Disable Camera" : "Enable Camera"}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  background: isVideoEnabled ? "rgba(255,255,255,0.08)" : "rgba(244,63,94,0.15)",
-                  color: isVideoEnabled ? "var(--c-text)" : "var(--c-rose)",
-                  border: isVideoEnabled ? "1px solid var(--c-border)" : "1px solid rgba(244,63,94,0.3)",
-                  transition: "all 0.15s",
-                }}
-              >
-                {isVideoEnabled ? <VideoIcon size={16} /> : <VideoOff size={16} />}
-              </button>
-
-              {/* Leave Call */}
-              <button
-                onClick={leaveCall}
-                title="Leave Communication Call"
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  background: "var(--c-rose)",
-                  color: "#fff",
-                  boxShadow: "0 2px 10px rgba(244,63,94,0.3)",
-                  transition: "all 0.15s",
-                }}
-              >
-                <PhoneOff size={16} />
-              </button>
+              <MonitorPlay size={14} color="var(--c-cyan)" style={{ flexShrink: 0 }} />
+              Your camera is pinned on the main editing screen. Mic, camera, and leave controls
+              are in the top bar.
             </div>
 
-            {/* Video Tiles Grid */}
-            <div className="space-y-3" style={{ maxHeight: "calc(100vh - 200px)", overflowY: "auto" }}>
-              {/* Local Participant Tile */}
+            {/* Remote participant tiles */}
+            {remoteStreams.length === 0 ? (
               <div
                 style={{
-                  borderRadius: "var(--radius)",
-                  overflow: "hidden",
-                  background: "#070913",
-                  border: "1px solid var(--c-border)",
-                  position: "relative",
-                  aspectRatio: "4 / 3",
+                  padding: 20,
+                  textAlign: "center",
+                  color: "var(--c-text-3)",
+                  fontSize: 11,
+                  background: "var(--c-surface-2)",
+                  borderRadius: "var(--radius-sm)",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 8,
                 }}
               >
-                {isVideoEnabled && localStream ? (
-                  <video
-                    ref={localVideoRef}
-                    autoPlay
-                    playsInline
-                    muted
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      transform: "scaleX(-1)", // Mirror local video
-                    }}
-                  />
-                ) : (
-                  <div
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "var(--c-text-3)",
-                      gap: 6,
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: "50%",
-                        background: "var(--c-surface-2)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "var(--c-cyan)",
-                      }}
-                    >
-                      <User size={24} />
-                    </div>
-                    <span style={{ fontSize: 11 }}>Camera Off</span>
-                  </div>
-                )}
-
-                {/* Tile Overlay: Name & Media Badges */}
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: 8,
-                    left: 8,
-                    right: 8,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "4px 8px",
-                    borderRadius: 6,
-                    background: "rgba(0,0,0,0.65)",
-                    backdropFilter: "blur(4px)",
-                  }}
-                >
-                  <span style={{ fontSize: 11, fontWeight: 600, color: "#fff" }}>
-                    {user?.name || "You"} (You)
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {isMicEnabled ? (
-                      <Mic size={11} color="var(--c-emerald)" />
-                    ) : (
-                      <MicOff size={11} color="var(--c-rose)" />
-                    )}
-                    {isVideoEnabled ? (
-                      <VideoIcon size={11} color="var(--c-cyan)" />
-                    ) : (
-                      <VideoOff size={11} color="var(--c-rose)" />
-                    )}
-                  </div>
-                </div>
+                <Users size={20} color="var(--c-text-3)" />
+                Waiting for other participants to join the call...
               </div>
-
-              {/* Remote Participants Video Tiles */}
-              {remoteStreams.length === 0 ? (
-                <div
-                  style={{
-                    padding: 16,
-                    textAlign: "center",
-                    color: "var(--c-text-3)",
-                    fontSize: 11,
-                    background: "var(--c-surface-2)",
-                    borderRadius: "var(--radius-sm)",
-                  }}
-                >
-                  Waiting for other participants to join the call...
-                </div>
-              ) : (
-                remoteStreams.map((peer) => (
-                  <RemoteVideoTile key={peer.socketId} peer={peer} />
-                ))
-              )}
-            </div>
+            ) : (
+              remoteStreams.map((peer) => (
+                <RemoteVideoTile key={peer.socketId} peer={peer} />
+              ))
+            )}
           </>
         )}
       </div>
@@ -355,7 +199,7 @@ const RemoteVideoTile = ({ peer }) => {
       style={{
         borderRadius: "var(--radius)",
         overflow: "hidden",
-        background: "#070913",
+        background: "#0a0d16",
         border: "1px solid var(--c-border)",
         position: "relative",
         aspectRatio: "4 / 3",
@@ -393,7 +237,7 @@ const RemoteVideoTile = ({ peer }) => {
               color: "var(--c-purple)",
             }}
           >
-            <User size={24} />
+            <Users size={22} />
           </div>
           <span style={{ fontSize: 11 }}>Camera Off</span>
         </div>

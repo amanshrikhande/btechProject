@@ -39,10 +39,10 @@ export const CodeSuggestionCard = ({ codeChange, onApply, onDismiss }) => {
         borderRadius: 8,
         border: applied
           ? "1px solid rgba(16,185,129,0.5)"
-          : "1px solid rgba(6,182,212,0.4)",
+          : "1px solid rgba(79,125,249,0.4)",
         background: applied
           ? "rgba(16,185,129,0.06)"
-          : "rgba(6,182,212,0.06)",
+          : "rgba(79,125,249,0.06)",
         overflow: "hidden",
       }}
     >
@@ -70,8 +70,8 @@ export const CodeSuggestionCard = ({ codeChange, onApply, onDismiss }) => {
               fontFamily: "monospace",
               padding: "1px 6px",
               borderRadius: 4,
-              background: "rgba(6,182,212,0.12)",
-              border: "1px solid rgba(6,182,212,0.25)",
+              background: "rgba(79,125,249,0.12)",
+              border: "1px solid rgba(79,125,249,0.25)",
               color: "var(--c-text-2)",
             }}
           >
@@ -184,8 +184,8 @@ export const CodeSuggestionCard = ({ codeChange, onApply, onDismiss }) => {
                   fontSize: 11,
                   fontWeight: 600,
                   cursor: "pointer",
-                  background: "rgba(244,63,94,0.08)",
-                  border: "1px solid rgba(244,63,94,0.3)",
+                  background: "rgba(229,72,77,0.08)",
+                  border: "1px solid rgba(229,72,77,0.3)",
                   color: "var(--c-rose)",
                   display: "flex",
                   alignItems: "center",
@@ -203,13 +203,13 @@ export const CodeSuggestionCard = ({ codeChange, onApply, onDismiss }) => {
                   fontSize: 11,
                   fontWeight: 700,
                   cursor: "pointer",
-                  background: "linear-gradient(135deg, rgba(6,182,212,0.25), rgba(59,130,246,0.2))",
-                  border: "1px solid rgba(6,182,212,0.5)",
+                  background: "linear-gradient(135deg, rgba(79,125,249,0.25), rgba(59,130,246,0.2))",
+                  border: "1px solid rgba(79,125,249,0.5)",
                   color: "var(--c-cyan)",
                   display: "flex",
                   alignItems: "center",
                   gap: 5,
-                  boxShadow: "0 0 10px rgba(6,182,212,0.2)",
+                  boxShadow: "0 0 10px rgba(79,125,249,0.2)",
                 }}
               >
                 <Check size={11} />

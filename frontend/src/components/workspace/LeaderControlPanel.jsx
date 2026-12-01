@@ -73,12 +73,12 @@ export const LeaderControlPanel = ({ onClose }) => {
               width: 24,
               height: 24,
               borderRadius: 6,
-              background: "linear-gradient(135deg, #f59e0b, #d97706)",
+              background: "linear-gradient(135deg, #f5a524, #d97706)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               color: "#fff",
-              boxShadow: "0 2px 8px rgba(245,158,11,0.3)",
+              boxShadow: "0 2px 8px rgba(245,165,36,0.3)",
             }}
           >
             <Crown size={14} />
@@ -101,8 +101,8 @@ export const LeaderControlPanel = ({ onClose }) => {
           style={{
             padding: "12px 14px",
             borderRadius: "var(--radius)",
-            background: leaderMode ? "rgba(245,158,11,0.08)" : "var(--c-surface-2)",
-            border: leaderMode ? "1px solid rgba(245,158,11,0.3)" : "1px solid var(--c-border)",
+            background: leaderMode ? "rgba(245,165,36,0.08)" : "var(--c-surface-2)",
+            border: leaderMode ? "1px solid rgba(245,165,36,0.3)" : "1px solid var(--c-border)",
             transition: "all 0.2s",
           }}
         >
@@ -145,8 +145,8 @@ export const LeaderControlPanel = ({ onClose }) => {
             style={{
               padding: 10,
               borderRadius: "var(--radius-sm)",
-              background: "rgba(6,182,212,0.08)",
-              border: "1px solid rgba(6,182,212,0.25)",
+              background: "rgba(79,125,249,0.08)",
+              border: "1px solid rgba(79,125,249,0.25)",
             }}
           >
             <div style={{ fontSize: 11, fontWeight: 600, color: "var(--c-cyan)", marginBottom: 6 }}>
@@ -260,9 +260,9 @@ export const LeaderControlPanel = ({ onClose }) => {
                             borderRadius: 6,
                             fontSize: 10,
                             fontWeight: 600,
-                            background: "rgba(244,63,94,0.12)",
+                            background: "rgba(229,72,77,0.12)",
                             color: "var(--c-rose)",
-                            border: "1px solid rgba(244,63,94,0.3)",
+                            border: "1px solid rgba(229,72,77,0.3)",
                             cursor: "pointer",
                           }}
                         >
@@ -282,8 +282,8 @@ export const LeaderControlPanel = ({ onClose }) => {
           style={{
             padding: 12,
             borderRadius: "var(--radius)",
-            background: interviewState.active ? "rgba(244,63,94,0.08)" : "var(--c-surface-2)",
-            border: interviewState.active ? "1px solid rgba(244,63,94,0.3)" : "1px solid var(--c-border)",
+            background: interviewState.active ? "rgba(229,72,77,0.08)" : "var(--c-surface-2)",
+            border: interviewState.active ? "1px solid rgba(229,72,77,0.3)" : "1px solid var(--c-border)",
           }}
         >
           <div className="flex items-center justify-between mb-2">
@@ -299,7 +299,7 @@ export const LeaderControlPanel = ({ onClose }) => {
                   color: "var(--c-rose)",
                   padding: "2px 6px",
                   borderRadius: 4,
-                  background: "rgba(244,63,94,0.15)",
+                  background: "rgba(229,72,77,0.15)",
                 }}
               >
                 LIVE
@@ -315,7 +315,7 @@ export const LeaderControlPanel = ({ onClose }) => {
               <button
                 onClick={endInterview}
                 className="btn btn-secondary btn-sm w-full"
-                style={{ color: "var(--c-rose)", borderColor: "rgba(244,63,94,0.3)" }}
+                style={{ color: "var(--c-rose)", borderColor: "rgba(229,72,77,0.3)" }}
               >
                 <Square size={12} /> End Interview
               </button>

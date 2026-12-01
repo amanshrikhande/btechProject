@@ -72,7 +72,7 @@ export const VersionHistoryModal = () => {
                     padding: "10px 12px",
                     borderRadius: 10,
                     border: `1px solid ${isSelected ? "var(--c-cyan)" : "var(--c-border)"}`,
-                    background: isSelected ? "rgba(6,182,212,0.08)" : "var(--c-surface-2)",
+                    background: isSelected ? "rgba(79,125,249,0.08)" : "var(--c-surface-2)",
                     cursor: "pointer",
                     transition: "all 0.15s",
                   }}
@@ -106,7 +106,7 @@ export const VersionHistoryModal = () => {
                 <button
                   onClick={() => handleRestore(selectedVersion._id)}
                   className="btn btn-secondary btn-xs"
-                  style={{ color: "var(--c-purple)", borderColor: "rgba(168,85,247,0.3)" }}
+                  style={{ color: "var(--c-purple)", borderColor: "rgba(139,92,246,0.3)" }}
                 >
                   {restoredId === selectedVersion._id
                     ? <><Check size={11} color="var(--c-emerald)" /> Restored</>

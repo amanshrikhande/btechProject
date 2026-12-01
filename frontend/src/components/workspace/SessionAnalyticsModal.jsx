@@ -103,7 +103,7 @@ export const SessionAnalyticsModal = ({ isOpen, onClose }) => {
                   borderRadius: 99,
                   background: "var(--c-cyan-dim)",
                   color: "var(--c-cyan)",
-                  border: "1px solid rgba(6,182,212,0.2)",
+                  border: "1px solid rgba(79,125,249,0.2)",
                 }}
               >
                 Collab Mode: {data.collaborationMode}
@@ -116,7 +116,7 @@ export const SessionAnalyticsModal = ({ isOpen, onClose }) => {
                   borderRadius: 99,
                   background: "var(--c-purple-dim)",
                   color: "var(--c-purple)",
-                  border: "1px solid rgba(168,85,247,0.2)",
+                  border: "1px solid rgba(139,92,246,0.2)",
                 }}
               >
                 AI Model: {data.aiMode}
@@ -128,9 +128,9 @@ export const SessionAnalyticsModal = ({ isOpen, onClose }) => {
                     fontWeight: 700,
                     padding: "2px 8px",
                     borderRadius: 99,
-                    background: "rgba(244,63,94,0.15)",
+                    background: "rgba(229,72,77,0.15)",
                     color: "var(--c-rose)",
-                    border: "1px solid rgba(244,63,94,0.3)",
+                    border: "1px solid rgba(229,72,77,0.3)",
                   }}
                 >
                   Interview Active: {data.candidateName || "Candidate"}

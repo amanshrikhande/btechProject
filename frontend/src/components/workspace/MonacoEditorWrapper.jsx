@@ -26,14 +26,14 @@ export const MonacoEditorWrapper = () => {
         { token: "identifier", foreground: "e0e7ff" },
       ],
       colors: {
-        "editor.background": "#0b0c16",
+        "editor.background": "#0d1019",
         "editor.foreground": "#e0e7ff",
-        "editorCursor.foreground": "#38bdf8",
-        "editor.lineHighlightBackground": "#161726",
+        "editorCursor.foreground": "#6ea8ff",
+        "editor.lineHighlightBackground": "#141826",
         "editorLineNumber.foreground": "#4b5563",
-        "editorLineNumber.activeForeground": "#38bdf8",
-        "editor.selectionBackground": "#38bdf833",
-        "editor.inactiveSelectionBackground": "#38bdf81a",
+        "editorLineNumber.activeForeground": "#6ea8ff",
+        "editor.selectionBackground": "#6ea8ff33",
+        "editor.inactiveSelectionBackground": "#6ea8ff1a",
       },
     });
 
@@ -47,7 +47,7 @@ export const MonacoEditorWrapper = () => {
   };
 
   return (
-    <div className="flex-1 w-full h-full bg-[#0b0c16] relative overflow-hidden">
+    <div className="flex-1 w-full h-full bg-[#0d1019] relative overflow-hidden">
       {/* View-Only status badge when Leader Mode is active */}
       {isReadOnly && (
         <div
@@ -61,8 +61,8 @@ export const MonacoEditorWrapper = () => {
             gap: 10,
             padding: "6px 12px",
             borderRadius: "99px",
-            background: "rgba(244, 63, 94, 0.15)",
-            border: "1px solid rgba(244, 63, 94, 0.35)",
+            background: "rgba(229, 72, 77, 0.15)",
+            border: "1px solid rgba(229, 72, 77, 0.35)",
             backdropFilter: "blur(8px)",
             boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
           }}

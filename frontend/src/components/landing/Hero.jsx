@@ -53,15 +53,15 @@ export const Hero = () => {
             <div className="flex items-center gap-3">
               <div className="code-win-dots">
                 <span style={{ background: "#ef4444" }} />
-                <span style={{ background: "#f59e0b" }} />
+                <span style={{ background: "#f5a524" }} />
                 <span style={{ background: "#10b981" }} />
               </div>
               <span className="code-win-filename">devshare://workspace/index.js</span>
             </div>
             <div className="flex items-center gap-10" style={{ gap: 12 }}>
               <div className="flex items-center gap-2" style={{ gap: 6 }}>
-                <span style={{ width: 22, height: 22, borderRadius: 99, background: "#0891b2", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff" }}>AS</span>
-                <span style={{ width: 22, height: 22, borderRadius: 99, background: "#7c3aed", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff", marginLeft: -6 }}>JD</span>
+                <span style={{ width: 22, height: 22, borderRadius: 99, background: "#3d6bf5", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff" }}>AS</span>
+                <span style={{ width: 22, height: 22, borderRadius: 99, background: "#8b5cf6", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#fff", marginLeft: -6 }}>JD</span>
               </div>
               <span className="badge badge-green">
                 <span className="dot dot-green animate-ping" style={{ width: 6, height: 6 }} />

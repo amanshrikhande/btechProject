@@ -30,8 +30,8 @@ export const InterviewBanner = () => {
         alignItems: "center",
         justifyContent: "space-between",
         padding: "8px 16px",
-        background: "linear-gradient(90deg, rgba(244,63,94,0.15) 0%, rgba(15,17,24,0.95) 100%)",
-        borderBottom: "1px solid rgba(244,63,94,0.35)",
+        background: "linear-gradient(90deg, rgba(229,72,77,0.15) 0%, rgba(15,17,24,0.95) 100%)",
+        borderBottom: "1px solid rgba(229,72,77,0.35)",
         backdropFilter: "blur(8px)",
         flexShrink: 0,
         zIndex: 25,
@@ -68,10 +68,10 @@ export const InterviewBanner = () => {
             fontFamily: "'JetBrains Mono', monospace",
             fontWeight: 700,
             color: "var(--c-cyan)",
-            background: "rgba(6,182,212,0.1)",
+            background: "rgba(79,125,249,0.1)",
             padding: "2px 8px",
             borderRadius: 4,
-            border: "1px solid rgba(6,182,212,0.25)",
+            border: "1px solid rgba(79,125,249,0.25)",
           }}
         >
           Duration: {elapsed}
@@ -98,7 +98,7 @@ export const InterviewBanner = () => {
             style={{
               fontSize: 11,
               color: "var(--c-rose)",
-              borderColor: "rgba(244,63,94,0.4)",
+              borderColor: "rgba(229,72,77,0.4)",
               padding: "3px 8px",
             }}
           >

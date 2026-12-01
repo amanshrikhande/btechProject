@@ -33,7 +33,7 @@ export class ErrorBoundary extends React.Component {
       return (
         <div style={{
           minHeight: "100vh",
-          backgroundColor: "#080a12",
+          backgroundColor: "#0b0d13",
           color: "#f1f5f9",
           display: "flex",
           alignItems: "center",
@@ -45,7 +45,7 @@ export class ErrorBoundary extends React.Component {
             maxWidth: "600px",
             width: "100%",
             backgroundColor: "#0f1118",
-            border: "1px solid rgba(244, 63, 94, 0.3)",
+            border: "1px solid rgba(229, 72, 77, 0.3)",
             borderRadius: "16px",
             padding: "32px",
             boxShadow: "0 20px 50px rgba(0,0,0,0.6)"
@@ -55,11 +55,11 @@ export class ErrorBoundary extends React.Component {
                 width: "44px",
                 height: "44px",
                 borderRadius: "12px",
-                backgroundColor: "rgba(244, 63, 94, 0.15)",
+                backgroundColor: "rgba(229, 72, 77, 0.15)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#f43f5e"
+                color: "#e5484d"
               }}>
                 <AlertTriangle size={24} />
               </div>
@@ -74,13 +74,13 @@ export class ErrorBoundary extends React.Component {
             </div>
 
             <div style={{
-              backgroundColor: "#080a12",
+              backgroundColor: "#0b0d13",
               border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: "10px",
               padding: "14px",
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: "12px",
-              color: "#f43f5e",
+              color: "#e5484d",
               marginBottom: "24px",
               overflowX: "auto"
             }}>
@@ -96,7 +96,7 @@ export class ErrorBoundary extends React.Component {
                   gap: "8px",
                   padding: "10px 18px",
                   borderRadius: "8px",
-                  backgroundColor: "#0891b2",
+                  backgroundColor: "#3d6bf5",
                   color: "#fff",
                   border: "none",
                   fontWeight: "600",

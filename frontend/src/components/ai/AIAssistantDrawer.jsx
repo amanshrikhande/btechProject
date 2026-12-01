@@ -277,13 +277,13 @@ export const AIAssistantDrawer = ({ onClose }) => {
               width: 32,
               height: 32,
               borderRadius: 8,
-              background: "linear-gradient(135deg, rgba(6,182,212,0.25), rgba(168,85,247,0.25))",
-              border: "1px solid rgba(6,182,212,0.4)",
+              background: "linear-gradient(135deg, rgba(79,125,249,0.25), rgba(139,92,246,0.25))",
+              border: "1px solid rgba(79,125,249,0.4)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               color: "var(--c-cyan)",
-              boxShadow: "0 0 14px rgba(6,182,212,0.25)",
+              boxShadow: "0 0 14px rgba(79,125,249,0.25)",
             }}
           >
             <Sparkles size={16} />
@@ -299,9 +299,9 @@ export const AIAssistantDrawer = ({ onClose }) => {
                   fontSize: 10,
                   padding: "1px 6px",
                   borderRadius: 4,
-                  background: "rgba(6,182,212,0.15)",
+                  background: "rgba(79,125,249,0.15)",
                   color: "var(--c-cyan)",
-                  border: "1px solid rgba(6,182,212,0.3)",
+                  border: "1px solid rgba(79,125,249,0.3)",
                   fontFamily: "monospace",
                   fontWeight: 600,
                 }}
@@ -341,8 +341,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
               display: "flex",
               alignItems: "center",
               gap: 4,
-              border: "1px solid rgba(6,182,212,0.25)",
-              background: "rgba(6,182,212,0.06)",
+              border: "1px solid rgba(79,125,249,0.25)",
+              background: "rgba(79,125,249,0.06)",
             }}
             title="Side-by-side Generic AI vs. Project RAG Comparison"
           >
@@ -361,8 +361,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
               display: "flex",
               alignItems: "center",
               gap: 4,
-              border: "1px solid rgba(168,85,247,0.25)",
-              background: "rgba(168,85,247,0.06)",
+              border: "1px solid rgba(139,92,246,0.25)",
+              background: "rgba(139,92,246,0.06)",
             }}
             title="View Research Architecture Diagram"
           >
@@ -438,8 +438,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
         <div
           style={{
             padding: "5px 14px",
-            background: "rgba(6,182,212,0.06)",
-            borderBottom: "1px solid rgba(6,182,212,0.15)",
+            background: "rgba(79,125,249,0.06)",
+            borderBottom: "1px solid rgba(79,125,249,0.15)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -464,7 +464,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
       <div
         style={{
           borderBottom: "1px solid var(--c-border)",
-          background: "#0d0f1b",
+          background: "#10131c",
         }}
       >
         <div
@@ -514,7 +514,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
 
       {/* Real-time CodeBERT ML Defect Badge */}
       {mlAnalysis && mlAnalysis.classification !== "NO_ISSUE" && (
-        <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--c-border)", background: "rgba(245,158,11,0.06)" }}>
+        <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--c-border)", background: "rgba(245,165,36,0.06)" }}>
           <MLDefectBadge analysis={mlAnalysis} />
         </div>
       )}
@@ -558,7 +558,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
                       width: 18,
                       height: 18,
                       borderRadius: 4,
-                      background: "rgba(6,182,212,0.2)",
+                      background: "rgba(79,125,249,0.2)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -575,7 +575,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
                       width: 18,
                       height: 18,
                       borderRadius: 4,
-                      background: "linear-gradient(135deg, rgba(6,182,212,0.3), rgba(168,85,247,0.3))",
+                      background: "linear-gradient(135deg, rgba(79,125,249,0.3), rgba(139,92,246,0.3))",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -592,7 +592,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
                       fontSize: 9,
                       padding: "1px 5px",
                       borderRadius: 3,
-                      background: msg.condition === "GENERIC" ? "rgba(168,85,247,0.15)" : "rgba(6,182,212,0.15)",
+                      background: msg.condition === "GENERIC" ? "rgba(139,92,246,0.15)" : "rgba(79,125,249,0.15)",
                       color: msg.condition === "GENERIC" ? "var(--c-purple)" : "var(--c-cyan)",
                       fontFamily: "monospace",
                     }}
@@ -614,16 +614,16 @@ export const AIAssistantDrawer = ({ onClose }) => {
                 position: "relative",
                 background:
                   msg.role === "user"
-                    ? "linear-gradient(135deg, rgba(6,182,212,0.18), rgba(59,130,246,0.15))"
+                    ? "linear-gradient(135deg, rgba(79,125,249,0.18), rgba(59,130,246,0.15))"
                     : "#121424",
                 border:
                   msg.role === "user"
-                    ? "1px solid rgba(6,182,212,0.35)"
+                    ? "1px solid rgba(79,125,249,0.35)"
                     : "1px solid rgba(255,255,255,0.08)",
                 color: "var(--c-text)",
                 boxShadow:
                   msg.role === "user"
-                    ? "0 4px 14px rgba(6,182,212,0.12)"
+                    ? "0 4px 14px rgba(79,125,249,0.12)"
                     : "0 4px 14px rgba(0,0,0,0.25)",
               }}
             >
@@ -643,8 +643,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
                         msg.intent === "BUG"
                           ? "rgba(239,68,68,0.2)"
                           : msg.intent === "SECURITY"
-                            ? "rgba(244,63,94,0.2)"
-                            : "rgba(6,182,212,0.15)",
+                            ? "rgba(229,72,77,0.2)"
+                            : "rgba(79,125,249,0.15)",
                       color:
                         msg.intent === "BUG"
                           ? "#fca5a5"
@@ -653,7 +653,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
                             : "var(--c-cyan)",
                       border: `1px solid ${msg.intent === "BUG"
                         ? "rgba(239,68,68,0.35)"
-                        : "rgba(6,182,212,0.3)"
+                        : "rgba(79,125,249,0.3)"
                         }`,
                     }}
                   >
@@ -690,8 +690,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
                     margin: "8px 0",
                     padding: "8px 12px",
                     borderRadius: "6px",
-                    background: "rgba(245, 158, 11, 0.12)",
-                    border: "1px solid rgba(245, 158, 11, 0.35)",
+                    background: "rgba(245, 165, 36, 0.12)",
+                    border: "1px solid rgba(245, 165, 36, 0.35)",
                     color: "#fbbf24",
                     fontSize: "11px",
                     display: "flex",
@@ -699,7 +699,7 @@ export const AIAssistantDrawer = ({ onClose }) => {
                     gap: "8px",
                   }}
                 >
-                  <AlertTriangle size={14} color="#f59e0b" style={{ flexShrink: 0 }} />
+                  <AlertTriangle size={14} color="#f5a524" style={{ flexShrink: 0 }} />
                   <span>{msg.warning || "Some generated claims could not be verified against the supplied project evidence."}</span>
                 </div>
               )}
@@ -842,8 +842,8 @@ export const AIAssistantDrawer = ({ onClose }) => {
               gap: 8,
               padding: "10px 14px",
               borderRadius: 8,
-              background: "rgba(6,182,212,0.08)",
-              border: "1px solid rgba(6,182,212,0.25)",
+              background: "rgba(79,125,249,0.08)",
+              border: "1px solid rgba(79,125,249,0.25)",
               color: "var(--c-cyan)",
               fontSize: 12,
             }}

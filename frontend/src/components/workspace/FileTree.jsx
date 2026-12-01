@@ -9,7 +9,7 @@ const getFileColor = (name) => {
   if (name.endsWith(".java")) return "var(--c-orange)";
   if (name.endsWith(".ts") || name.endsWith(".tsx")) return "var(--c-indigo)";
   if (name.endsWith(".html")) return "var(--c-rose)";
-  if (name.endsWith(".css")) return "#38bdf8";
+  if (name.endsWith(".css")) return "#6ea8ff";
   if (name.endsWith(".json")) return "var(--c-emerald)";
   return "var(--c-text-3)";
 };

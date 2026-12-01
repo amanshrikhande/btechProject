@@ -198,20 +198,111 @@ export const useWebRTC = () => {
   };
 
   // Toggle Video / Camera
-  const toggleVideo = () => {
-    if (!localStreamRef.current) return;
-    const videoTracks = localStreamRef.current.getVideoTracks();
-    const nextState = !isVideoEnabled;
-    videoTracks.forEach((track) => {
-      track.enabled = nextState;
-    });
-    setIsVideoEnabled(nextState);
+  // Turning OFF: stop the video track entirely (releases the camera device,
+  // so the hardware light goes off) and detach it from all peers.
+  // Turning ON: acquire a fresh track, attach to the local stream, and
+  // swap it into every peer connection (renegotiating if needed).
+  const toggleVideo = async () => {
+    const stream = localStreamRef.current;
+    if (!stream) return;
+
+    const next = !isVideoEnabled;
+
+    // ---- Camera OFF ----
+    if (!next) {
+      stream.getVideoTracks().forEach((track) => {
+        track.stop();
+        stream.removeTrack(track);
+      });
+
+      // Detach video from peer connections (keeps transceivers alive,
+      // so re-enabling later does not require renegotiation)
+      for (const [, pc] of peerConnections.current) {
+        pc.getSenders().forEach((sender) => {
+          if (sender.track && sender.track.kind === "video") {
+            sender.replaceTrack(null).catch(() => { });
+          }
+        });
+      }
+
+      setIsVideoEnabled(false);
+
+      if (socket && activeRoom) {
+        socket.emit("webrtc-media-toggle", {
+          roomId: activeRoom,
+          audioEnabled: isMicEnabled,
+          videoEnabled: false,
+        });
+      }
+      return;
+    }
+
+    // ---- Camera ON ----
+    let newVideoTrack;
+    try {
+      const fresh = await navigator.mediaDevices.getUserMedia({
+        video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 } },
+      });
+      newVideoTrack = fresh.getVideoTracks()[0];
+    } catch (err) {
+      console.error("[WebRTC] Failed to re-enable camera:", err.message);
+      setMediaError(
+        "Could not turn the camera on. Make sure no other app is using it and browser permissions are granted."
+      );
+      return;
+    }
+
+    stream.addTrack(newVideoTrack);
+
+    let needsRenegotiation = false;
+    for (const [, pc] of peerConnections.current) {
+      // Reuse an existing (possibly detached) video transceiver if present
+      const videoSender = pc.getSenders().find(
+        (s) => (s.track && s.track.kind === "video") || s.track === null
+      );
+      if (videoSender) {
+        try {
+          await videoSender.replaceTrack(newVideoTrack);
+        } catch (e) {
+          console.warn("[WebRTC] replaceTrack failed:", e.message);
+        }
+      } else {
+        // Peer connection was created audio-only (e.g. camera unavailable at
+        // join time) — add the new track and renegotiate.
+        try {
+          pc.addTrack(newVideoTrack, stream);
+          needsRenegotiation = true;
+        } catch (e) {
+          console.warn("[WebRTC] addTrack failed:", e.message);
+        }
+      }
+    }
+
+    if (needsRenegotiation) {
+      for (const [peerId, pc] of peerConnections.current) {
+        try {
+          const offer = await pc.createOffer({
+            offerToReceiveAudio: true,
+            offerToReceiveVideo: true,
+          });
+          await pc.setLocalDescription(offer);
+          socket.emit("webrtc-signal", {
+            targetSocketId: peerId,
+            signal: { type: "offer", sdp: pc.localDescription },
+          });
+        } catch (e) {
+          console.warn("[WebRTC] renegotiation offer failed:", e.message);
+        }
+      }
+    }
+
+    setIsVideoEnabled(true);
 
     if (socket && activeRoom) {
       socket.emit("webrtc-media-toggle", {
         roomId: activeRoom,
         audioEnabled: isMicEnabled,
-        videoEnabled: nextState,
+        videoEnabled: true,
       });
     }
   };

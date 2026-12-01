@@ -19,11 +19,11 @@ const CodeBlock = ({ inline, className, children, ...props }) => {
         style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: "11px",
-          background: "rgba(6,182,212,0.12)",
+          background: "rgba(79,125,249,0.12)",
           color: "var(--c-cyan)",
           padding: "2px 6px",
           borderRadius: "4px",
-          border: "1px solid rgba(6,182,212,0.2)",
+          border: "1px solid rgba(79,125,249,0.2)",
         }}
         {...props}
       >

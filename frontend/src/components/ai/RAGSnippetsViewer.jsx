@@ -24,7 +24,7 @@ export const RAGSnippetsViewer = ({ snippets }) => {
           {snippets.map((snip, index) => (
             <div
               key={index}
-              className="p-2 rounded-lg bg-[#0b0c16] border border-white/5 font-mono text-[11px]"
+              className="p-2 rounded-lg bg-[#0d1019] border border-white/5 font-mono text-[11px]"
             >
               <div className="flex items-center justify-between text-gray-400 mb-1">
                 <span className="flex items-center gap-1 text-cyan-400 truncate">

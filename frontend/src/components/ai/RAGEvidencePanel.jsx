@@ -24,7 +24,7 @@ export const RAGEvidencePanel = ({
         margin: "10px 0",
         borderRadius: 8,
         background: "#0d0f20",
-        border: "1px solid rgba(6,182,212,0.3)",
+        border: "1px solid rgba(79,125,249,0.3)",
         overflow: "hidden",
         boxShadow: "0 4px 16px rgba(0,0,0,0.35)",
       }}
@@ -34,8 +34,8 @@ export const RAGEvidencePanel = ({
         onClick={() => setExpanded(!expanded)}
         style={{
           padding: "8px 12px",
-          background: "linear-gradient(90deg, rgba(6,182,212,0.15), rgba(99,102,241,0.1))",
-          borderBottom: "1px solid rgba(6,182,212,0.2)",
+          background: "linear-gradient(90deg, rgba(79,125,249,0.15), rgba(99,102,241,0.1))",
+          borderBottom: "1px solid rgba(79,125,249,0.2)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -49,7 +49,7 @@ export const RAGEvidencePanel = ({
               width: 22,
               height: 22,
               borderRadius: 5,
-              background: "rgba(6,182,212,0.2)",
+              background: "rgba(79,125,249,0.2)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -78,9 +78,9 @@ export const RAGEvidencePanel = ({
                   fontFamily: "monospace",
                   padding: "1px 6px",
                   borderRadius: 4,
-                  background: "rgba(6,182,212,0.2)",
+                  background: "rgba(79,125,249,0.2)",
                   color: "var(--c-cyan)",
-                  border: "1px solid rgba(6,182,212,0.3)",
+                  border: "1px solid rgba(79,125,249,0.3)",
                 }}
               >
                 {uniqueFilesCount} {uniqueFilesCount === 1 ? "file" : "files"}, {sources.length} {sources.length === 1 ? "chunk" : "chunks"}
@@ -132,7 +132,7 @@ export const RAGEvidencePanel = ({
                   style={{
                     padding: "8px 10px",
                     borderRadius: 6,
-                    background: "#080914",
+                    background: "#0d1019",
                     border: "1px solid var(--c-border)",
                     fontFamily: "monospace",
                     fontSize: 11,
@@ -202,14 +202,14 @@ export const RAGEvidencePanel = ({
                         const isSem = rs.includes("semantic");
                         const isDep = rs.includes("dependency");
                         const bg = isExact
-                          ? "rgba(245, 158, 11, 0.15)"
+                          ? "rgba(245, 165, 36, 0.15)"
                           : isLex
                           ? "rgba(59, 130, 246, 0.15)"
                           : isSem
                           ? "rgba(16, 185, 129, 0.15)"
                           : "rgba(168, 85, 247, 0.15)";
                         const border = isExact
-                          ? "rgba(245, 158, 11, 0.3)"
+                          ? "rgba(245, 165, 36, 0.3)"
                           : isLex
                           ? "rgba(59, 130, 246, 0.3)"
                           : isSem
@@ -304,8 +304,8 @@ export const RAGEvidencePanel = ({
                         borderRadius: 4,
                         fontSize: 10,
                         color: "var(--c-cyan)",
-                        border: "1px solid rgba(6,182,212,0.25)",
-                        background: "rgba(6,182,212,0.08)",
+                        border: "1px solid rgba(79,125,249,0.25)",
+                        background: "rgba(79,125,249,0.08)",
                         display: "flex",
                         alignItems: "center",
                         gap: 4,
@@ -327,8 +327,8 @@ export const RAGEvidencePanel = ({
             <div
               style={{
                 padding: "8px 12px",
-                borderTop: "1px solid rgba(6,182,212,0.15)",
-                background: "rgba(6,182,212,0.03)",
+                borderTop: "1px solid rgba(79,125,249,0.15)",
+                background: "rgba(79,125,249,0.03)",
               }}
             >
               <button
@@ -338,8 +338,8 @@ export const RAGEvidencePanel = ({
                   borderRadius: 4,
                   fontSize: 10,
                   color: "var(--c-cyan)",
-                  border: "1px solid rgba(6,182,212,0.25)",
-                  background: showRawContext ? "rgba(6,182,212,0.18)" : "rgba(6,182,212,0.06)",
+                  border: "1px solid rgba(79,125,249,0.25)",
+                  background: showRawContext ? "rgba(79,125,249,0.18)" : "rgba(79,125,249,0.06)",
                   display: "flex",
                   alignItems: "center",
                   gap: 5,
@@ -373,7 +373,7 @@ export const RAGEvidencePanel = ({
                     style={{
                       padding: "8px 10px",
                       background: "#04050a",
-                      border: "1px solid rgba(6,182,212,0.2)",
+                      border: "1px solid rgba(79,125,249,0.2)",
                       borderRadius: 6,
                       fontSize: 10,
                       color: "#94a3b8",

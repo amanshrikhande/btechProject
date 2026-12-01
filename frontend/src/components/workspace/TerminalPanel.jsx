@@ -203,8 +203,8 @@ export const TerminalPanel = () => {
                         gap: 6,
                         padding: "2px 8px",
                         borderRadius: 4,
-                        background: "rgba(6,182,212,0.08)",
-                        border: "1px solid rgba(6,182,212,0.18)",
+                        background: "rgba(79,125,249,0.08)",
+                        border: "1px solid rgba(79,125,249,0.18)",
                         fontSize: 10,
                         fontFamily: "monospace",
                         color: "var(--c-cyan)",
@@ -278,7 +278,7 @@ export const TerminalPanel = () => {
                   gap: 4,
                   padding: "6px 10px",
                   color: quickInput.trim() ? "var(--c-cyan)" : "var(--c-text-3)",
-                  borderColor: quickInput.trim() ? "rgba(6,182,212,0.3)" : "var(--c-border)",
+                  borderColor: quickInput.trim() ? "rgba(79,125,249,0.3)" : "var(--c-border)",
                 }}
               >
                 <Play size={10} style={{ fill: "currentColor" }} /> Send & Run

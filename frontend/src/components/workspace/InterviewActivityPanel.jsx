@@ -66,12 +66,12 @@ export const InterviewActivityPanel = ({ onClose }) => {
               width: 24,
               height: 24,
               borderRadius: 6,
-              background: "linear-gradient(135deg, #f43f5e, #e11d48)",
+              background: "linear-gradient(135deg, #e5484d, #d9373e)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               color: "#fff",
-              boxShadow: "0 2px 8px rgba(244,63,94,0.3)",
+              boxShadow: "0 2px 8px rgba(229,72,77,0.3)",
             }}
           >
             <Activity size={14} />
@@ -145,13 +145,13 @@ export const InterviewActivityPanel = ({ onClose }) => {
                   borderRadius: "var(--radius-sm)",
                   background:
                     item.type === "warning"
-                      ? "rgba(244,63,94,0.08)"
+                      ? "rgba(229,72,77,0.08)"
                       : item.type === "success"
                       ? "rgba(16,185,129,0.08)"
                       : "var(--c-surface)",
                   border:
                     item.type === "warning"
-                      ? "1px solid rgba(244,63,94,0.2)"
+                      ? "1px solid rgba(229,72,77,0.2)"
                       : item.type === "success"
                       ? "1px solid rgba(16,185,129,0.2)"
                       : "1px solid var(--c-border)",

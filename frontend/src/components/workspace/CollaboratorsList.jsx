@@ -59,9 +59,9 @@ export const CollaboratorsList = ({ roomId, onLeaveRoom }) => {
                   borderRadius: 4,
                   flexShrink: 0,
                   background: isLeader
-                    ? "rgba(245,158,11,0.15)"
+                    ? "rgba(245,165,36,0.15)"
                     : isViewer
-                    ? "rgba(244,63,94,0.15)"
+                    ? "rgba(229,72,77,0.15)"
                     : "rgba(16,185,129,0.15)",
                   color: isLeader
                     ? "var(--c-amber)"
@@ -69,9 +69,9 @@ export const CollaboratorsList = ({ roomId, onLeaveRoom }) => {
                     ? "var(--c-rose)"
                     : "var(--c-emerald)",
                   border: isLeader
-                    ? "1px solid rgba(245,158,11,0.3)"
+                    ? "1px solid rgba(245,165,36,0.3)"
                     : isViewer
-                    ? "1px solid rgba(244,63,94,0.3)"
+                    ? "1px solid rgba(229,72,77,0.3)"
                     : "1px solid rgba(16,185,129,0.3)",
                 }}
               >

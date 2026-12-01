@@ -35,8 +35,8 @@ export const ArchitectureDiagram = () => (
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
         {/* Frontend */}
-        <div style={arch_card_style("rgba(6,182,212,0.2)")}>
-          <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--c-cyan-dim)", border: "1px solid rgba(6,182,212,0.25)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
+        <div style={arch_card_style("rgba(79,125,249,0.2)")}>
+          <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--c-cyan-dim)", border: "1px solid rgba(79,125,249,0.25)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
             <Monitor size={22} color="var(--c-cyan)" />
           </div>
           <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>React 19 Frontend</h3>
@@ -66,8 +66,8 @@ export const ArchitectureDiagram = () => (
         </div>
 
         {/* AI */}
-        <div style={arch_card_style("rgba(168,85,247,0.2)")}>
-          <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--c-purple-dim)", border: "1px solid rgba(168,85,247,0.25)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
+        <div style={arch_card_style("rgba(139,92,246,0.2)")}>
+          <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--c-purple-dim)", border: "1px solid rgba(139,92,246,0.25)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>
             <Brain size={22} color="var(--c-purple)" />
           </div>
           <h3 style={{ fontSize: 15, fontWeight: 700, marginBottom: 8 }}>Python FastAPI AI Engine</h3>
