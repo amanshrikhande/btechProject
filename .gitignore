@@ -19,10 +19,5 @@ benchmark_manifest.json
 *_AUDIT.md
 *_VALIDATION.md
 
-# Docker and deployment configs (not used in this project)
-Dockerfile
-*.Dockerfile
-docker-compose*.yml
-.dockerignore
-nginx.conf
-init-mongo.js
+# Docker and deployment configs (not used in local dev, but kept for HF/Render deploy)
+# Dockerfile   <- intentionally NOT ignored; needed for Hugging Face Space deploy
